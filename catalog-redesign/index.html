@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#20221d">
+<meta name="description" content="Jan Tar — an evolving archive of oil paintings from Limburg, the Netherlands.">
+<title>Jan Tar — Art Archive</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="wordmark" href="#top" aria-label="Jan Tar Art Archive"><span>JAN</span><b>TAR</b><small>ART ARCHIVE</small></a>
+  <nav aria-label="Primary navigation"><a href="#archive" data-i18n="archive">Archive</a><a href="#about" data-i18n="about">About</a><a href="#contact" data-i18n="contact">Contact</a></nav>
+  <div class="top-actions">
+    <div class="langs" role="group" aria-label="Language"><button class="lang is-active" data-lang="en">EN</button><button class="lang" data-lang="ru">RU</button><button class="lang" data-lang="nl">NL</button></div>
+    <a class="round-link" href="#archive" aria-label="Explore archive">↘</a>
+  </div>
+</header>
+<main id="top">
+  <section class="hero shell">
+    <div class="hero-copy">
+      <p class="eyebrow" data-i18n="heroKicker">ART ARCHIVE / 2026 · LIMBURG, NL</p>
+      <h1 data-i18n="heroA">Painting as</h1><h1 class="accent"><em data-i18n="heroB">a living archive.</em></h1>
+      <p class="hero-lead" data-i18n="heroText">An evolving collection of oil paintings where colour, gesture and texture become a record of attention.</p>
+      <a class="under-link" href="#archive"><span data-i18n="enter">Enter the archive</span><span>↗</span></a>
+      <p class="hero-note"><i></i><span data-i18n="heroNote">Oil on canvas · painted in Limburg, the Netherlands</span></p>
+    </div>
+    <div class="hero-collage" id="hero-collage"></div>
+  </section>
+  <section class="split shell" id="about">
+    <div class="marker">01</div>
+    <div>
+      <p class="eyebrow" data-i18n="archiveKicker">THE ARCHIVE</p>
+      <h2 data-i18n="manifestoTitle">Every surface holds a conversation between colour, touch and time.</h2>
+      <div class="manifesto-row">
+        <p class="muted" data-i18n="manifestoText">Jan Tar’s practice moves between expressive oil painting, lived experience and the quiet intelligence of looking slowly. This catalogue keeps the works together as a changing field rather than a fixed collection.</p>
+        <div class="stats"><div><strong id="total">—</strong><span data-i18n="works">works in archive</span></div><div><strong id="available">—</strong><span data-i18n="available">available to explore</span></div><div><strong>2–3</strong><span data-i18n="languages">catalogue languages</span></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="split shell" id="archive">
+    <div class="marker">02</div>
+    <div>
+      <div class="archive-head"><div><p class="eyebrow" data-i18n="collection">THE COLLECTION</p><h2 data-i18n="collectionTitle">Works, states, fragments.</h2></div><p class="archive-intro" data-i18n="collectionText">Browse by mood, material and availability. Open a work to see its full record and additional image.</p></div>
+      <div class="tools">
+        <div class="filters" id="filters"><button class="filter active" data-filter="all" data-i18n="all">All works</button><button class="filter" data-filter="available" data-i18n="forSale">For sale</button><button class="filter" data-filter="exhibit" data-i18n="onDisplay">On display</button><button class="filter" data-filter="reserved" data-i18n="reserved">Reserved</button><button class="filter" data-filter="sold" data-i18n="sold">Sold</button></div>
+        <div class="tool-row"><label class="search"><span>⌕</span><input id="search" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="Search by title, SKU or mood"></label><select id="sort"><option value="featured" data-i18n="featured">Featured order</option><option value="title" data-i18n="titleSort">Title</option><option value="low" data-i18n="low">Price: low to high</option><option value="high" data-i18n="high">Price: high to low</option></select><div class="view-toggle"><button class="view active" data-view="grid" aria-label="Grid view">▦</button><button class="view" data-view="list" aria-label="List view">☷</button></div></div>
+      </div>
+      <div class="result-line"><span id="count">—</span> <span data-i18n="shown">works shown</span><i></i><span class="muted" data-i18n="openHint">select a work to open its full record</span></div>
+      <div class="gallery" id="gallery" aria-live="polite"></div>
+      <div class="empty" id="empty" hidden><h3 data-i18n="empty">No works match this search.</h3><button class="under-link" id="reset" data-i18n="reset">Reset filters</button></div>
+    </div>
+  </section>
+  <section class="closing split shell" id="contact">
+    <div class="marker">03</div>
+    <div class="closing-card"><p class="eyebrow" data-i18n="studio">A NOTE FROM THE STUDIO</p><h2 data-i18n="closingTitle">A catalogue can be a doorway.</h2><p data-i18n="closingText">For availability, studio visits, exhibition requests or a closer look at a work, open its record and follow the image archive.</p><a class="under-link light" href="#archive"><span data-i18n="browseAgain">Browse the collection</span><span>↗</span></a></div>
+  </section>
+</main>
+<footer class="footer shell"><span>JAN TAR / ART ARCHIVE</span><span data-i18n="footerText">An evolving catalogue of works, images and attention.</span><span>© <span id="year"></span></span></footer>
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="close" id="close" aria-label="Close">×</button>
+    <div class="modal-media"><div class="main-image"><img id="modal-image" alt=""><button class="arrow prev" id="prev" aria-label="Previous work">←</button><button class="arrow next" id="next" aria-label="Next work">→</button></div><div class="thumbs" id="thumbs"></div></div>
+    <div class="modal-copy"><p class="eyebrow" id="modal-number"></p><h2 id="modal-title"></h2><p class="status" id="modal-status"></p><p class="modal-desc" id="modal-desc"></p><dl><div><dt data-i18n="size">Size</dt><dd id="modal-size"></dd></div><div><dt data-i18n="material">Material</dt><dd id="modal-material"></dd></div><div><dt data-i18n="price">Price</dt><dd id="modal-price"></dd></div><div><dt>SKU</dt><dd id="modal-sku"></dd></div><div><dt data-i18n="madeIn">Made in</dt><dd id="modal-location"></dd></div></dl></div>
+  </div>
+</div>
+<script src="data/catalog.js"></script><script src="app.js"></script>
+</body>
+</html>
